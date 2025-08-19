@@ -1,0 +1,42 @@
+[project]
+name = "table-transformer"
+version = "0.0.0"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "torch==1.13.1",
+  "torchvision==0.14.1",
+  "pandas==1.5.3",
+  "scikit-learn==1.2.1",
+  "tqdm==4.65.0",
+  "Cython==0.29.33",
+  "matplotlib==3.7.0",
+  "numpy==1.24.2",
+  "pycocotools==2.0.6",
+  "Pillow==9.4.0",
+  "editdistance==0.6.2",
+  "scikit-image==0.20.0",
+  "scipy==1.10.1",
+  "PyMuPDF==1.21.1",
+]
+
+[tool.uv]
+# Install dev dependencies with: `uv sync --dev`
+dev-dependencies = [
+  "notebook",
+  "ipykernel",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+  "eval",
+  "grits",
+  "inference",
+  "main",
+  "postprocess",
+  "table_datasets",
+]
