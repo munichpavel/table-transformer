@@ -17,6 +17,7 @@ Note: If you are looking to use Table Transformer to extract your own tables, he
 Additional information about this project for both users and researchers, including data, training, evaluation, and inference code is provided below.
 
 ## News
+
 `08/22/2023`: We have released 3 new pre-trained models for TATR-v1.1 (trained on 1. PubTables-1M, 2. FinTabNet.c, and 3. both datasets combined) according to the details in [our paper](https://arxiv.org/abs/2303.00716).\
 `04/19/2023`: Our latest papers ([link](https://arxiv.org/abs/2203.12555) and [link](https://arxiv.org/abs/2303.00716)) have been accepted at [ICDAR 2023](https://icdar2023.org/).\
 `03/09/2023`: We have added more image cropping to the official training script (like we do in our most recent paper) and updated the code and environment.yml to use Python 3.10.9, PyTorch 1.13.1, and Torchvision 0.14.1, among others.\
@@ -47,6 +48,7 @@ It contains:
 Additionally, cells in the headers are *canonicalized* and we implement multiple *quality control* steps to ensure the annotations are as free of noise as possible. For more details, please see [our paper](https://arxiv.org/pdf/2110.00061.pdf).
 
 ## Pre-trained Model Weights
+
 We provide different pre-trained models for table detection and table structure recognition.
 
 <b>Table Detection:</b>
@@ -173,6 +175,7 @@ We provide different pre-trained models for table detection and table structure 
 </table>
 
 ## Training and Evaluation Data
+
 [PubTables-1M](https://msropendata.com/datasets/505fcbe3-1383-42b1-913a-f651b8b712d3) is available for download from [Microsoft Research Open Data](https://msropendata.com/).
 
 We have also uploaded [the full set of archives](https://huggingface.co/datasets/bsmock/pubtables-1m) to Hugging Face.
@@ -198,18 +201,21 @@ The dataset on Microsoft Research Open Data comes in 5 tar.gz files:
 To download from the command line:
 1. Visit the [dataset home page](https://msropendata.com/datasets/505fcbe3-1383-42b1-913a-f651b8b712d3) with a web browser and click Download in the top left corner. This will create a link to download the dataset from Azure with a unique access token for you that looks like `https://msropendataset01.blob.core.windows.net/pubtables1m?[SAS_TOKEN_HERE]`.
 2. You can then use the command line tool [azcopy](https://docs.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-v10) to download all of the files with the following command:
-```
+
+```shell
 azcopy copy "https://msropendataset01.blob.core.windows.net/pubtables1m?[SAS_TOKEN_HERE]" "/path/to/your/download/folder/" --recursive
 ```
 
 Then unzip each of the archives from the command line using:
-```
+
+```shell
 tar -xzvf yourfile.tar.gz
 ```
 
 ## Code Installation
 Create a conda environment from the yml file and activate it as follows
-```
+
+```shell
 conda env create -f environment.yml
 conda activate tables-detr
 ```
@@ -225,16 +231,19 @@ For a detailed description of these tasks and the models, please refer to the pa
 To train, you need to ```cd``` to the ```src``` directory and specify: 1. the path to the dataset, 2. the task (detection or structure), and 3. the path to the config file, which contains the hyperparameters for the architecture and training.
 
 To train the detection model:
-```
+
+```shell
 python main.py --data_type detection --config_file detection_config.json --data_root_dir /path/to/detection_data
 ```
 
 To train the structure recognition model:
-```
+
+```shell
 python main.py --data_type structure --config_file structure_config.json --data_root_dir /path/to/structure_data
 ```
 
 ##  Evaluation
+
 The evaluation code computes standard object detection metrics (AP, AP50, etc.) for both the detection model and the structure model.
 When running evaluation for the structure model it also computes grid table similarity (GriTS) metrics for table structure recognition.
 GriTS is a measure of table cell correctness and is defined as the average correctness of each cell averaged over all tables.
@@ -243,15 +252,15 @@ For more details on GriTS, please see our papers.
 
 To compute object detection metrics for the detection model:
 
-```
-python main.py --mode eval --data_type detection --config_file detection_config.json --data_root_dir /path/to/pascal_voc_detection_data --model_load_path /path/to/detection_model  
+```shell
+python main.py --mode eval --data_type detection --config_file detection_config.json --data_root_dir /path/to/pascal_voc_detection_data --model_load_path /path/to/detection_model
 ```
 
 To compute object detection and GriTS metrics for the structure recognition model:
 
-```
+```shell
 python main.py --mode eval --data_type structure --config_file structure_config.json --data_root_dir /path/to/pascal_voc_structure_data --model_load_path /path/to/structure_model --table_words_dir /path/to/json_table_words_data
-```  
+```
 
 Optionally you can add flags for things like controlling parallelization, saving detailed metrics, and saving visualizations:\
 ```--device cpu```: Change the default device from cuda to cpu.\
@@ -263,6 +272,7 @@ Optionally you can add flags for things like controlling parallelization, saving
 ```--test_max_size 500```: Run evaluation on a randomly sampled subset of the data. Useful for quick verifications and checks.
 
 ## Fine-tuning and Other Model Training Scenarios
+
 If model training is interrupted, it can be easily resumed by using the flag ```--model_load_path /path/to/model.pth``` and specifying the path to the saved dictionary file that contains the saved optimizer state.
 
 If you want to restart training by fine-tuning a saved checkpoint, such as ```model_20.pth```, use the flag ```--model_load_path /path/to/model_20.pth``` and the flag ```--load_weights_only``` to indicate that the previous optimizer state is not needed for resuming training.
@@ -272,8 +282,10 @@ Whether fine-tuning or training a new model from scratch, you can optionally cre
 Alternatively, many of the arguments in the config file can be specified as command line arguments using their associated flags. Any argument specified as a command line argument overrides the value of the argument in the config file.
 
 ## Citing
+
 Our work can be cited using:
-```
+
+```bibtex
 @software{smock2021tabletransformer,
   author = {Smock, Brandon and Pesala, Rohith},
   month = {06},
@@ -283,7 +295,8 @@ Our work can be cited using:
   year = {2021}
 }
 ```
-```
+
+```bibtex
 @inproceedings{smock2022pubtables,
   title={Pub{T}ables-1{M}: Towards comprehensive table extraction from unstructured documents},
   author={Smock, Brandon and Pesala, Rohith and Abraham, Robin},
@@ -293,7 +306,8 @@ Our work can be cited using:
   month={June}
 }
 ```
-```
+
+```bibtex
 @inproceedings{smock2023grits,
   title={Gri{TS}: Grid table similarity metric for table structure recognition},
   author={Smock, Brandon and Pesala, Rohith and Abraham, Robin},
@@ -303,7 +317,8 @@ Our work can be cited using:
   organization={Springer}
 }
 ```
-```
+
+```bibtex
 @article{smock2023aligning,
   title={Aligning benchmark datasets for table structure recognition},
   author={Smock, Brandon and Pesala, Rohith and Abraham, Robin},
@@ -330,8 +345,8 @@ contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additio
 
 ## Trademarks
 
-This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft 
-trademarks or logos is subject to and must follow 
+This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft
+trademarks or logos is subject to and must follow
 [Microsoft's Trademark & Brand Guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks/usage/general).
 Use of Microsoft trademarks or logos in modified versions of this project must not cause confusion or imply Microsoft sponsorship.
 Any use of third-party trademarks or logos are subject to those third-party's policies.
